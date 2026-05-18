@@ -19,17 +19,21 @@
   z-index: 1000;
 }
 
+/* LOGO */
 .logo {
   color: #7c3aed;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.5px;
+  white-space: nowrap;
 }
 
+/* MENU */
 .navbar ul {
   list-style: none;
   display: flex;
   gap: 32px;
+  align-items: center;
 }
 
 .navbar a {
@@ -38,28 +42,43 @@
   font-size: 15px;
   font-weight: 500;
   transition: 0.3s ease;
+  white-space: nowrap;
 }
 
 .navbar a:hover {
   color: #7c3aed;
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE VIEW */
 @media (max-width: 768px) {
+
   .navbar {
-    padding: 16px 24px;
+    padding: 14px 14px;
+    gap: 10px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scrollbar-width: none;
   }
 
-  .navbar ul {
-    gap: 18px;
-  }
-
-  .navbar a {
-    font-size: 13px;
+  .navbar::-webkit-scrollbar {
+    display: none;
   }
 
   .logo {
-    font-size: 20px;
+    font-size: 16px;
+    min-width: fit-content;
+  }
+
+  .navbar ul {
+    gap: 16px;
+    flex-wrap: nowrap;
+    min-width: max-content;
+  }
+
+  .navbar a {
+    font-size: 12px;
+    font-weight: 600;
   }
 }
-
